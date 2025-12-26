@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dekor by Daniyal | Timeless Home Décor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --beige: #F5F5DC;
+            --soft-white: #FCFAFA;
+            --charcoal: #1A1A1A;
+            --muted-brown: #8E735B;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--muted-brown);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1616489953149-75517457e9ac?q=80&w=2000') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: var(--charcoal);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            border: 1px solid var(--charcoal);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        /* --- Products Section --- */
+        .section-padding {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: var(--muted-brown);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: none;
+            border: 1px solid var(--charcoal);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        /* --- About Section --- */
+        .about-section {
+            background-color: var(--beige);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Contact Form --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .contact-container { grid-template-columns: 1fr; }
+            nav ul { display: none; } /* Simplified for HTML-only */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Dekor by Daniyal</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Redefining Your Space with <br>Timeless Décor</h1>
+        <p>Elegance curated for modern Pakistani homes.</p>
+        <a href="#shop" class="btn">Shop Now</a>
+    </section>
+
+    <section class="section-padding" id="shop">
+        <h2 class="section-title">Our Collection</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1583847268964-b28dc2f51f92?q=80&w=500" alt="Wall Frame">
+                <h3>Luxury Wall Frame Set</h3>
+                <p class="price">Rs. 6,999</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1507473884658-6697ec34005b?q=80&w=500" alt="Lamp">
+                <h3>Modern Table Lamp</h3>
+                <p class="price">Rs. 4,499</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=500" alt="Vase">
+                <h3>Decorative Vase (Ceramic)</h3>
+                <p class="price">Rs. 3,299</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?q=80&w=500" alt="Cushions">
+                <h3>Premium Cushion Covers</h3>
+                <p class="price">Rs. 2,599</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding about-section" id="about">
+        <div class="about-content">
+            <h2 class="section-title">About Us</h2>
+            <p>Dekor by Daniyal offers stylish, high-quality home décor designed to bring elegance and warmth to modern homes. We believe that every space has a story, and our mission is to help you tell yours through timeless pieces.</p>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div>
+                <h3>Contact Details</h3>
+                <p style="margin: 20px 0;"><strong>Email:</strong> hello@dekorbydaniyal.pk</p>
+                <p style="margin-bottom: 20px;"><strong>WhatsApp:</strong> +92 300 1234567</p>
+                <p>Visit us for collaborations or custom orders.</p>
+            </div>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message"></textarea>
+                <button type="submit" class="btn" style="background:var(--charcoal); color:white; width: 100%; border:none; cursor:pointer;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Dekor by Daniyal. All Rights Reserved.</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.6;">Crafting Elegance for Pakistani Homes</p>
+    </footer>
+
+</body>
+</html>
